@@ -22,6 +22,8 @@ public class SpawnManager : MonoBehaviour
 
     void SpawnObstacle()
     {
+        //Exam01 - Randomize Obstacle
+
         int R = Random.Range(0, obstaclePrefab.Length);
         Instantiate(obstaclePrefab[R], spawnPos, obstaclePrefab[R].transform.rotation);
     }

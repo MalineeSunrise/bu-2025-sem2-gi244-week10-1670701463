@@ -30,6 +30,7 @@ public class MoveLeft : MonoBehaviour
             Destroy(gameObject);
         }
 
+        // Exam03 - Dash
         if (sprintAction.inProgress && !playerController.gameOver)
         {
             transform.Translate(Vector3.left * Time.deltaTime * speed*2);

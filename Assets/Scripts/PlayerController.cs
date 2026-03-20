@@ -44,6 +44,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Exam02 - Double jump
         if (jumpAction.triggered && isOnGround && !gameOver)
         {
             rb.AddForce(jumpForce * Vector3.up, ForceMode.Impulse);
@@ -75,7 +76,8 @@ public class PlayerController : MonoBehaviour
         {
             Destroy(collision.gameObject);
             playerAnim.SetInteger("DeathType_int", 1);
-            explosionParticle.Play();
+            //explosionParticle.Play();
+            Instantiate(explosionParticle, transform.position, explosionParticle.transform.rotation);
             playerAudio.PlayOneShot(crashSfx);
 
             health -= 1;

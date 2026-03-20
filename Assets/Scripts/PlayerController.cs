@@ -22,6 +22,8 @@ public class PlayerController : MonoBehaviour
 
     public bool gameOver = false;
 
+    private int health = 3;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -71,13 +73,20 @@ public class PlayerController : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag("Obstacle"))
         {
-            Debug.Log("Game Over!");
-            gameOver = true;
-            playerAnim.SetBool("Death_b", true);
+            Destroy(collision.gameObject);
             playerAnim.SetInteger("DeathType_int", 1);
             explosionParticle.Play();
-            dirtParticle.Stop();
             playerAudio.PlayOneShot(crashSfx);
+
+            health -= 1;
+
+            if (health == 0)
+            {
+                Debug.Log("Game Over!");
+                gameOver = true;
+                dirtParticle.Stop();
+                playerAnim.SetBool("Death_b", true);
+            }
         }
     }
 

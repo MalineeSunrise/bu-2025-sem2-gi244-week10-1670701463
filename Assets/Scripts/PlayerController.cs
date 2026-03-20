@@ -15,6 +15,8 @@ public class PlayerController : MonoBehaviour
     private InputAction jumpAction;
     private bool isOnGround = true;
 
+    private bool isDoubleJump = true;
+
     private Animator playerAnim;
     private AudioSource playerAudio;
 
@@ -48,6 +50,15 @@ public class PlayerController : MonoBehaviour
             dirtParticle.Stop();
             playerAudio.PlayOneShot(jumpSfx);
         }
+        else if (jumpAction.triggered && !isOnGround && !gameOver && !isDoubleJump)
+        {
+            rb.AddForce(jumpForce * Vector3.up, ForceMode.Impulse);
+            isDoubleJump = true;
+
+            playerAnim.SetTrigger("Jump_trig");
+            dirtParticle.Stop();
+            playerAudio.PlayOneShot(jumpSfx);
+        }
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -55,6 +66,7 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             isOnGround = true;
+            isDoubleJump = false;
             dirtParticle.Play();
         }
         else if (collision.gameObject.CompareTag("Obstacle"))
